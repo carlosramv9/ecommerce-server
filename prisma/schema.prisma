@@ -153,13 +153,22 @@ enum ProductStatus {
   ARCHIVED
 }
 
+enum TaxCode {
+  IVA_16
+  IVA_11
+  IVA_8
+  EXCENTO
+}
+
 model Product {
   id              String        @id @default(uuid())
   sku             String        @unique
   name            String
   slug            String        @unique
   description     String?
-  price           Decimal       @db.Decimal(10, 2)
+  price           Decimal       @db.Decimal(10, 2) // Precio neto
+  taxRate         Decimal?      @db.Decimal(10, 2) // Tasa de IVA
+  taxCode         TaxCode?      @default(IVA_16)
   comparePrice    Decimal?      @db.Decimal(10, 2)
   costPrice       Decimal?      @db.Decimal(10, 2)
   categoryId      String?

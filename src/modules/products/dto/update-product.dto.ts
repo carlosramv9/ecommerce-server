@@ -1,6 +1,6 @@
 import { IsString, IsNumber, IsOptional, IsEnum, IsBoolean, IsUUID, Min } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { ProductStatus } from '@prisma/client';
+import { ProductStatus, TaxCode } from '@prisma/client';
 import { Type } from 'class-transformer';
 
 export class UpdateProductDto {
@@ -73,4 +73,15 @@ export class UpdateProductDto {
   @IsOptional()
   @IsString()
   metaDescription?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  taxRate?: number;
+
+  @ApiPropertyOptional({ enum: TaxCode })
+  @IsOptional()
+  @IsEnum(TaxCode)
+  taxCode?: TaxCode;
 }
